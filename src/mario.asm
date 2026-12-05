@@ -2464,8 +2464,12 @@ ResolveMario:
 .out:   pop cx
         pop bx
         ret
-
-; UpdateClock: one second = 18 timer ticks counted from the timer interrupt
+; Name: UpdateClock
+; Purpose: Scroll right when the player passes screen x = 160.
+; Inputs: [mx] = player world x, [camx] = current camera x.
+; Outputs: Updates [camx] only when the new position is farther right.
+; The new camera position is capped at MAXCAM.
+; Registers changed: AX is restored. Arithmetic flags may change.
 UpdateClock:
         push ax
         push bx
