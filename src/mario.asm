@@ -2178,8 +2178,13 @@ Overlap:
         pop bx
         pop bp
         ret 4
-
-; StompReward(rec, height): chain points, bounce, chain + 1
+; Name: StompTest
+; Purpose: Decide whether an enemy contact qualifies as a stomp.
+; Inputs: [BP+6] = entity record address, [BP+4] = player height.
+; Also reads previous vertical velocity and previous feet position.
+; Outputs: AX = 1 if falling and the previous feet position passes
+; the entity-height test. AX = 0 otherwise.
+; Registers changed: AX. BX and BP are restored. RET 4 removes arguments
 StompReward:
         push bp
         mov bp,sp
