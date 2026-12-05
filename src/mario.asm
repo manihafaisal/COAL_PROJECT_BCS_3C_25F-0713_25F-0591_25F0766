@@ -1584,6 +1584,13 @@ HitColumn:
         ret 2
 
 ; BlockHit(col, row): Mario's head hit this tile from below (section 5.9)
+; Name: BlockHit
+; Purpose: Handle a brick or question block hit from below.
+; Inputs: [BP+6] = tile column, [BP+4] = tile row.
+; Outputs: Can change the working tile, award points or a coin,
+; or spawn a mushroom, depending on the block type.
+; Registers changed: AX, BX, CX and BP are restored by this routine.
+; RET 4 removes the two arguments. Arithmetic flags may change.
 BlockHit:
         push bp
         mov bp,sp
