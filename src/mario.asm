@@ -2550,6 +2550,13 @@ UpdateCamera:
         ret
 
 ; ResetLevel: working map <- original map (REP MOVSW), enemies and hero to the start
+; Name: ResetLevel
+; Purpose: Restore the level for a new attempt.
+; Inputs: Original map, initial enemy table and current tick count.
+; Requires DF = 0 for the forward map copy and entity table clear.
+; Outputs: Resets the working map, entities, player, camera, clock
+; and key state. NewGame separately resets score, coins and lives.
+; Registers changed: AX, CX, SI, DI and ES are restored.
 ResetLevel:
         push ax
         push cx
