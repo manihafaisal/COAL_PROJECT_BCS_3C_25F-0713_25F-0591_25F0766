@@ -2132,7 +2132,12 @@ UpdateOne:
         pop ax
         pop bp
         ret 2
-
+; Name: UpdateEnemies
+; Purpose: Update each record in the entity table once per call.
+; Inputs: The enemies table with MAXENT records of RECSIZE bytes each.
+; Outputs: Calls UpdateOne for each record, which can update entity state.
+; Registers changed: BX and CX are restored by this loop.
+; There is no register return value.
 UpdateEnemies:
         push bx
         push cx
