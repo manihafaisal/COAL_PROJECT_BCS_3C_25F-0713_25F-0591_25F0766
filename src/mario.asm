@@ -1664,6 +1664,13 @@ SpawnMushroom:
 ; ----------------------------------------------------------------------------
 ;  MARIO MOVEMENT AND PHYSICS  (Modules 9, 10)   8.8 fixed point
 ; ----------------------------------------------------------------------------
+; Name: UpdateMario
+; Purpose: Advance player movement and physics by one game tick.
+; Inputs: Held-key table, player position, velocity and current map.
+; Outputs: Updates player movement state and can trigger block hits or death.
+; Position uses integer coordinates plus separate fractional bytes.
+; Registers changed: AX, BX, CX and DX are restored.
+; Arithmetic flags may change.
 UpdateMario:
         push ax
         push bx
