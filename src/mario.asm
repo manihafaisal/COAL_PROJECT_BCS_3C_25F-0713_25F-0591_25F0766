@@ -337,7 +337,13 @@ FillRect:
         pop bp
         ret 10
 
-; ClearFrame(colour): fill rows 16..191 of the frame buffer (REP STOSW)
+; Name: ClearFrame
+; Purpose: Fill rows 16 through 191 of the off-screen frame buffer.
+; Inputs: Low byte of [BP+4] = colour, [fbseg] = buffer segment.
+; Requires DF = 0 so REP STOSW writes forward.
+; Outputs: Fills 28160 words starting at byte offset 5120.
+; Registers changed: AX, CX, DI, ES and BP are restored.
+; RET 2 removes the colour argument.
 ClearFrame:
         push bp
         mov bp,sp
