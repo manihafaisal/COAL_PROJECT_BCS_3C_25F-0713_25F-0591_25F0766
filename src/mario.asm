@@ -193,7 +193,13 @@ quit:
 ; ----------------------------------------------------------------------------
 ;  INTERRUPT HANDLERS  (Modules 7, 8)
 ; ----------------------------------------------------------------------------
-; timer_isr: count the tick and pass the interrupt on to the old handler
+; Name: timer_isr
+; Purpose: Count timer interrupts used by the game loop.
+; Inputs: Timer interrupt entry. CS is used to access game data.
+; Outputs: Increments the word at [CS:ticks].
+; Control passes to the original handler at [CS:old08].
+; Registers changed: No general-purpose registers before chaining.
+; INC changes arithmetic flags except CF.
 timer_isr:
         inc word [cs:ticks]
         jmp far [cs:old08]
