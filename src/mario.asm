@@ -452,8 +452,14 @@ DrawTile:
         pop bp
         ret 6
 
-; DrawSprite(sprite, x, y, w, h, flags): colour 0 is transparent, flags bit0 = mirror
-;   fast path when the sprite is completely on screen, per-pixel clipping otherwise
+; Name: DrawSprite
+; Purpose: Draw a sprite into the frame buffer, clipping at screen edges.
+; Inputs: [BP+14] = sprite address, [BP+12] = x, [BP+10] = y,
+; [BP+8] = width, [BP+6] = height, [BP+4] = flags.
+; Outputs: Writes visible pixels. Colour 0 is transparent.
+; Flag bit 0 selects horizontal mirroring.
+; Registers changed: Working registers are restored.
+; RET 12 removes the six arguments. Arithmetic flags may change.
 DrawSprite:
         push bp
         mov bp,sp
