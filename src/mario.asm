@@ -198,7 +198,13 @@ timer_isr:
         inc word [cs:ticks]
         jmp far [cs:old08]
 
-; kb_isr: read port 60h, keep a "key is down" table and a "key was pressed" table
+; Name: kb_isr
+; Purpose: Track held keys and new key presses for INT 09h.
+; Inputs: Scan-code byte from keyboard port 60h.
+; Outputs: Updates keys and keyhit, then sends EOI to port 20h.
+; Prefix bytes E0h and E1h are ignored.
+; Registers changed: AX, BX and DS are restored.
+; IRET restores the interrupted program's flags.
 kb_isr:
         push ax
         push bx
