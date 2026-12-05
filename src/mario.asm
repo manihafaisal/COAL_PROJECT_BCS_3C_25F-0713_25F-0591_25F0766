@@ -3076,6 +3076,12 @@ DrawGameOver:
 ; ----------------------------------------------------------------------------
 ;  STATE HANDLERS  (Module 15)  - one per state, called through state_table
 ; ----------------------------------------------------------------------------
+; Name: st_title
+; Purpose: Handle title-menu input and redraw the title when needed.
+; Inputs: Up, Down, Enter and Esc key presses and current menu selection.
+; Outputs: Updates the selection, starts a new game, requests exit,
+; or redraws the title screen.
+; Registers changed: AX can change. No register return value.
 st_title:
         PUSHI SC_UP
         call GetHit
