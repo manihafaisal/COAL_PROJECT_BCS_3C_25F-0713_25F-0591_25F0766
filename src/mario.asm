@@ -798,11 +798,13 @@ FormatNum:
         pop bp
         ret 8
 
-; ----------------------------------------------------------------------------
-;  LEVEL MAP ACCESS  (Module 3)
-; ----------------------------------------------------------------------------
-; GetTile(px, py) -> AX = tile code at that world pixel
-;   outside the level on the left/right it returns 1 (a wall), above/below it returns 0
+; Name: GetTile
+; Purpose: Look up a tile in the working level map.
+; Inputs: [BP+6] = world x, [BP+4] = world y.
+; Outputs: AX = tile code. Left/right outside the map returns 1.
+; If x is in range, above/below the map returns 0.
+; Registers changed: AX. BX, CX, DX and BP are restored.
+; RET 4 removes the two arguments. Arithmetic flags may change.
 GetTile:
         push bp
         mov bp,sp
