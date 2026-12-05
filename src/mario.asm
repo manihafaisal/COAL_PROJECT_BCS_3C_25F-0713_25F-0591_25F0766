@@ -265,7 +265,12 @@ ClearKeys:
 ; ----------------------------------------------------------------------------
 ;  DRAWING PRIMITIVES  (Modules 2, 3, 4, 5)   all draw into the frame buffer
 ; ----------------------------------------------------------------------------
-; PutPixel(x, y, colour)
+; Name: PutPixel
+; Purpose: Draw one pixel in the off-screen frame buffer.
+; Inputs: [BP+8] = x, [BP+6] = y, [BP+4] = colour.
+; Outputs: One pixel written to the frame buffer. No return value.
+; Registers changed: SP advances past the three arguments.
+; Preserves AX, BX, CX, DI, ES, and BP. Flags may change.
 PutPixel:
         push bp
         mov bp,sp
