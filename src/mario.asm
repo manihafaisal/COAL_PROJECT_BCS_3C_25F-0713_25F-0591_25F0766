@@ -1450,6 +1450,12 @@ DrawScene:
 ;  SCORE, COINS, LIVES  (Module 13)
 ; ----------------------------------------------------------------------------
 ; AddScore(points): 32-bit score with ADD / ADC, clamped to 999999
+; Name: AddScore
+; Purpose: Add points to the 32-bit score and cap it at 999999.
+; Inputs: [BP+4] = unsigned points to add.
+; Outputs: Updates [score] and [score+2], the low and high words.
+; Registers changed: AX and BP are restored.
+; RET 2 removes the points argument. Arithmetic flags may change.
 AddScore:
         push bp
         mov bp,sp
