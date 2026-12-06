@@ -1,4 +1,4 @@
-# Maniha-Shahar-Bano-Fatima-Coal-Project
+# COAL_PROJECT_BCS_3C_25F-0713_25F-0591_25F0766
 ## Build and run
 
 1. Open Command Prompt in the project folder. NASM must be installed.
